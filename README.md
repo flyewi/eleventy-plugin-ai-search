@@ -1,5 +1,9 @@
 # eleventy-plugin-ai-search
 
+> [!CAUTION]
+> **Work in progress.** APIs, defaults, and demo setups may still change without notice.
+> Not yet recommended for production use.
+
 An [Eleventy](https://www.11ty.dev/) plugin that gives a static site semantic (vector/AI)
 search: instead of matching exact keywords, it finds content by *meaning*, so a search for
 "Geld sparen" also surfaces articles about "Rabatte" or "Budgetierung".
