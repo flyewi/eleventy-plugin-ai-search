@@ -1,0 +1,44 @@
+---
+permalink: /
+---
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>Kaffee-Wissen</title>
+</head>
+<body>
+  <h1>Kaffee-Wissen</h1>
+  <p>
+    Durchsucht die Artikel nach <em>Bedeutung</em>, nicht nach Stichwort — z.&nbsp;B. liefert
+    "wie mache ich morgens schnell Kaffee ohne Maschine" auch Treffer zu Cold Brew, obwohl das
+    Wort "schnell" darin gar nicht vorkommt.
+  </p>
+
+  <form id="search-form">
+    <input type="search" name="q" placeholder="z.B. Welcher Kaffee ist am wenigsten bitter?" autofocus>
+    <button type="submit">Suchen</button>
+  </form>
+  <ul id="results"></ul>
+
+  <script>
+    document.getElementById("search-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const q = e.target.q.value;
+      const list = document.getElementById("results");
+      list.textContent = "Suche läuft…";
+
+      const res = await fetch(`/search.php?q=${encodeURIComponent(q)}`);
+      const { results } = await res.json();
+
+      list.innerHTML = "";
+      for (const r of results) {
+        const li = document.createElement("li");
+        li.innerHTML = `<a href="${r.url}">${r.title}</a> — ${r.chunk} <small>(score: ${r.score.toFixed(3)})</small>`;
+        list.appendChild(li);
+      }
+      if (results.length === 0) list.textContent = "Keine Treffer.";
+    });
+  </script>
+</body>
+</html>

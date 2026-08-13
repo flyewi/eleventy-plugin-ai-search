@@ -1,0 +1,42 @@
+{
+  "name": "eleventy-plugin-ai-search",
+  "version": "0.1.0",
+  "description": "Eleventy plugin that builds a semantic (vector/AI) search index from your content at build time, with optional zero-server (transformers.js) or serverless runtime search clients.",
+  "main": "lib/ai-search.js",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "keywords": [
+    "eleventy",
+    "eleventy-plugin",
+    "11ty",
+    "search",
+    "ai-search",
+    "semantic-search",
+    "vector-search",
+    "embeddings",
+    "rag"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "@11ty/eleventy": "^2.0.0 || ^3.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@11ty/eleventy": {
+      "optional": false
+    }
+  },
+  "optionalDependencies": {
+    "@huggingface/transformers": "^3.0.0"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.0.0"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "lib"
+  ]
+}

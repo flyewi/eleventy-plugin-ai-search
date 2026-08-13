@@ -1,0 +1,16 @@
+{
+  "name": "ai-search-demo-server-php",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Demo: Server mode (self-hosted embedding model, PHP + MariaDB 11.8 at query time).",
+  "scripts": {
+    "build": "eleventy",
+    "import": "php import.php"
+  },
+  "dependencies": {
+    "eleventy-plugin-ai-search": "file:../.."
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.0.0"
+  }
+}

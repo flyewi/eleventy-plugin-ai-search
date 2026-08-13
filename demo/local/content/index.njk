@@ -1,0 +1,52 @@
+---
+permalink: /
+---
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>Kaffee-Wissen (lokale Suche)</title>
+</head>
+<body>
+  <h1>Kaffee-Wissen</h1>
+  <p>
+    100&nbsp;% lokale Suche: kein Server, kein API-Key. Der erste Suchbegriff lädt ein
+    kleines Modell (~120&nbsp;MB) einmalig im Browser; danach läuft alles offline und
+    sofort.
+  </p>
+
+  <form id="search-form">
+    <input type="search" name="q" placeholder="z.B. Welcher Kaffee ist am wenigsten bitter?" autofocus>
+    <button type="submit">Suchen</button>
+  </form>
+  <p id="status"></p>
+  <ul id="results"></ul>
+
+  <script type="module">
+    import { createSearch } from "/vendor/ai-search/browser-search.mjs";
+
+    const status = document.getElementById("status");
+    const list = document.getElementById("results");
+
+    status.textContent = "Lade Suchmodell…";
+    const search = await createSearch({ indexUrl: "/search-index.json" });
+    status.textContent = "Bereit.";
+
+    document.getElementById("search-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      status.textContent = "Suche läuft…";
+      list.innerHTML = "";
+
+      const results = await search.search(e.target.q.value, { topK: 5 });
+
+      status.textContent = "";
+      for (const r of results) {
+        const li = document.createElement("li");
+        li.innerHTML = `<a href="${r.url}">${r.title}</a> — ${r.chunk} <small>(score: ${r.score.toFixed(3)})</small>`;
+        list.appendChild(li);
+      }
+      if (results.length === 0) status.textContent = "Keine Treffer.";
+    });
+  </script>
+</body>
+</html>

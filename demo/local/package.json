@@ -1,0 +1,17 @@
+{
+  "name": "ai-search-demo-local",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Demo: Local mode (100% client-side, small model embeds queries in the browser).",
+  "scripts": {
+    "build": "eleventy",
+    "serve": "eleventy --serve"
+  },
+  "dependencies": {
+    "eleventy-plugin-ai-search": "file:../..",
+    "@huggingface/transformers": "^3.0.0"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.0.0"
+  }
+}
