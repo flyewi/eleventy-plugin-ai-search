@@ -1,5 +1,7 @@
 # eleventy-plugin-ai-search
 
+[![Buy me a coffee](https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png)](https://www.buymeacoffee.com/flyewiy)
+
 > [!CAUTION]
 > **Work in progress.** APIs, defaults, and demo setups may still change without notice.
 > Not yet recommended for production use.
